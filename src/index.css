@@ -1,0 +1,403 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+:root {
+  /* Color Palette (Obsidian Slate & Gold Luxury dark theme) */
+  --color-bg: #08090C;
+  --color-primary: #0F1015;
+  --color-primary-light: #16181F;
+  --color-accent: #D4AF37;         /* Gold Accent */
+  --color-accent-light: #F3D070;
+  --color-accent-glow: rgba(212, 175, 55, 0.15);
+  --color-gold: #D4AF37;           /* Brushed Gold */
+  --color-gold-light: #F3D070;
+  --color-gold-glow: rgba(212, 175, 55, 0.2);
+  
+  --color-text: #F8FAFC;
+  --color-text-muted: #94A3B8;
+  --color-text-dark: #08090C;
+  --logo-color: #B0B5C0;     /* Premium Matte Steel/Silver */
+  
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  
+  /* Gradients */
+  --grad-premium: linear-gradient(135deg, #0F1015 0%, #1A1C23 100%);
+  --grad-gold: linear-gradient(135deg, #D4AF37 0%, #AA820A 100%);
+  --grad-gold-hover: linear-gradient(135deg, #F3D070 0%, #D4AF37 100%);
+  --grad-ai: linear-gradient(135deg, #AA820A 0%, #D4AF37 100%);
+  --grad-accent-horizontal: linear-gradient(90deg, #AA820A 0%, #D4AF37 100%);
+  --grad-card-overlay: linear-gradient(180deg, rgba(22, 24, 31, 0) 0%, rgba(15, 16, 21, 0.85) 100%);
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(15, 16, 21, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.04);
+  --glass-border-focus: rgba(212, 175, 55, 0.3);
+  --glass-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.8);
+  --glass-inner-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  
+  /* Fonts & Shadows */
+  --font-body: 'Outfit', sans-serif;
+  --font-heading: 'Playfair Display', serif;
+  --shadow-neon-blue: 0 0 20px rgba(212, 175, 55, 0.25);
+  --shadow-neon-gold: 0 0 20px rgba(212, 175, 55, 0.35);
+}
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary-light);
+  border-radius: 10px;
+  border: 2px solid var(--color-bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+  color: var(--color-text);
+  letter-spacing: -0.2px;
+}
+
+/* Premium Card Base */
+.premium-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-inner-shadow);
+  border-radius: 24px;
+  padding: 2.2rem;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.premium-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(99, 102, 241, 0.2);
+  box-shadow: var(--glass-shadow), 0 0 30px rgba(99, 102, 241, 0.1);
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--grad-ai);
+  color: var(--color-text);
+  padding: 0.9rem 2.2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.25);
+  font-family: var(--font-body);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-neon-blue);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-gold {
+  background: var(--grad-gold);
+  color: var(--color-text-dark);
+  padding: 0.9rem 2.2rem;
+  border-radius: 16px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+  font-family: var(--font-body);
+}
+
+.btn-gold:hover:not(:disabled) {
+  background: var(--grad-gold-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-neon-gold);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-gold:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--color-text-muted);
+  border: 1px solid var(--glass-border);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text);
+  padding: 0.9rem 2.2rem;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Glass Inputs */
+.glass-input {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.glass-input:focus {
+  border-color: var(--color-accent-light);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 15px rgba(99, 102, 241, 0.15);
+}
+
+.glass-input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.6;
+}
+
+/* Text Gradient Effect */
+.text-gradient-gold {
+  background: var(--grad-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-ai {
+  background: var(--grad-ai);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Section Padding */
+.section-padding {
+  padding: 100px 10%;
+}
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 70px 6%;
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 10px rgba(99, 102, 241, 0.2); }
+  50% { box-shadow: 0 0 25px rgba(99, 102, 241, 0.4); }
+  100% { box-shadow: 0 0 10px rgba(99, 102, 241, 0.2); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.card-gold-hover:hover {
+  border-color: rgba(212, 175, 55, 0.2);
+  box-shadow: var(--glass-shadow), 0 0 30px rgba(212, 175, 55, 0.1);
+}
+
+/* Print styles for downloading clean case strategy report PDFs */
+@media print {
+  /* Reset typography to Times New Roman for a standard court brief appearance */
+  body, p, span, li, td, th, h1, h2, h3, h4, h5, h6 {
+    font-family: "Times New Roman", Times, serif !important;
+    color: #0f172a !important;
+  }
+
+  /* Hide sidebar navigation, top actions, back buttons, and other widgets */
+  aside,
+  header,
+  .no-print,
+  button {
+    display: none !important;
+  }
+  
+  /* Reset root containers background to avoid dark leftovers */
+  body, html, #root, .dashboard-root {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    min-height: auto !important;
+  }
+  
+  /* Remove layout offset for full width */
+  main {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    min-height: auto !important;
+  }
+  
+  /* Adjust double column layout for paper widths */
+  .animate-fade-in {
+    padding: 0 !important;
+  }
+
+  /* Force single-column block layout for all grids to prevent side-by-side page clipping */
+  .report-grid,
+  .metrics-grid {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .report-col-left,
+  .report-col-right {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+    margin-bottom: 2rem !important;
+  }
+
+  /* Clean up card margins and make them look like standard brief sections */
+  .premium-card {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: none !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 1.5rem 0 !important;
+    margin-bottom: 1.5rem !important;
+    page-break-inside: avoid !important;
+  }
+
+  .metrics-grid > div {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    padding: 1.2rem !important;
+    margin-bottom: 1.2rem !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Keep custom Dossier ID badge styling in print but in high contrast */
+  .print-badge {
+    background: transparent !important;
+    color: #0f172a !important;
+    border: none !important;
+    font-weight: bold !important;
+    padding: 0 !important;
+    font-size: 1rem !important;
+  }
+
+  /* Force all judgments to be expanded and legible in print */
+  .judgment-details {
+    display: block !important;
+    background: transparent !important;
+    border-top: 1px dashed #cbd5e1 !important;
+    padding: 1rem 0 0 0 !important;
+    margin-top: 0.8rem !important;
+  }
+
+  .judgment-details > div {
+    background: transparent !important;
+    border: none !important;
+    border-left: 2px solid #94a3b8 !important;
+    border-radius: 0 !important;
+    padding: 0 0 0 1rem !important;
+    margin-bottom: 1rem !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Format bullet items cleanly */
+  .report-list-item {
+    background: transparent !important;
+    border: none !important;
+    border-left: 3.5px solid #0f172a !important;
+    border-radius: 0 !important;
+    padding: 0.5rem 0 0.5rem 1rem !important;
+    color: #0f172a !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  /* Clean spacing for list items */
+  li, p {
+    line-height: 1.6 !important;
+  }
+
+  /* Add page break separation before the matching precedents card */
+  .precedents-card-wrapper {
+    page-break-before: always;
+  }
+}
